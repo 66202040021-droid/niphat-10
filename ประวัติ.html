@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติส่วนตัว</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&amp;family=Sarabun:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Sarabun', sans-serif; }
+    .kanit { font-family: 'Kanit', sans-serif; }
+    
+    .profile-card {
+      background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .portfolio-image {
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+    
+    .section-title {
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, #ec4899, #f43f5e);
+      border-radius: 2px;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-pink-50 via-rose-100 to-pink-100">
+  <div id="app" class="h-full w-full overflow-auto">
+   <div class="min-h-full w-full py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+     <!-- Header -->
+     <header class="text-center mb-8 fade-in">
+      <h1 id="page-title" class="kanit text-4xl md:text-5xl font-bold bg-gradient-to-r from-rose-500 to-pink-600 bg-clip-text text-transparent">ประวัติส่วนตัว</h1>
+      <p class="text-slate-500 mt-2">Personal Profile</p>
+     </header><!-- Profile Section -->
+     <div class="glass-card rounded-3xl overflow-hidden mb-8 fade-in" style="animation-delay: 0.1s;">
+      <!-- Profile Header with Photo -->
+      <div class="profile-card p-8 flex flex-col md:flex-row items-center gap-6">
+       <!-- Profile Photo -->
+       <div class="flex-shrink-0 relative group">
+        <div id="profile-drop-zone" class="w-40 h-40 rounded-full overflow-hidden flex items-center justify-center bg-white/20 transition-all border-2 border-dashed border-white/50 hover:border-white hover:bg-white/30">
+         <img id="profile-photo-preview" class="w-full h-full object-cover" src="1.jpg">
+        </div><input id="profile-photo-input" type="file" accept="image/*" class="hidden">
+       </div><!-- Name & Nickname -->
+       <div class="flex-1 text-center md:text-left">
+        <div id="fullname-display" class="text-white text-2xl md:text-3xl font-semibold kanit py-2">
+         ชื่อนิภัทร เพียดจันทร์
+        </div>
+        <div class="flex items-center justify-center md:justify-start gap-2 mt-3">
+         <span class="text-white/80 text-lg">ชื่อเล่น:</span> <span id="nickname-display" class="text-white text-lg font-medium"> นิว </span>
+        </div>
+       </div>
+      </div><!-- Info Grid -->
+      <div class="p-6 md:p-8">
+       <div class="grid md:grid-cols-2 gap-6">
+        <!-- Age -->
+        <div class="space-y-2">
+         <label class="flex items-center gap-2 text-slate-600 font-medium"> <span class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center"> 🎂 </span> อายุ </label>
+         <div class="flex items-center gap-2">
+          <span id="age-display" class="text-slate-700 font-medium">-</span> <span class="text-slate-500">19 ปี</span>
+         </div>
+        </div><!-- Address -->
+        <div class="space-y-2">
+         <label class="flex items-center gap-2 text-slate-600 font-medium"> <span class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center"> 🏠 </span> ที่อยู่ </label>
+         <div id="address-display" class="text-slate-700">
+          บ้านหนองนาโคก บ้านเลขที่165/4 ต.โนนทองหลาง อ.บัวใหญ่ จ.นครราชสีมา
+         </div>
+        </div><!-- Education -->
+        <div class="space-y-2 md:col-span-2">
+         <label class="flex items-center gap-2 text-slate-600 font-medium"> <span class="w-8 h-8 rounded-lg bg-pink-100 flex items-center justify-center"> 🎓 </span> สถานศึกษาเดิม </label>
+         <div id="education-display" class="text-slate-700">
+         โรงเรียนบ้านหนองนาโคกไผ่ล้อมสามัคคี
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Portfolio Section -->
+     <div class="glass-card rounded-3xl p-6 md:p-8 fade-in" style="animation-delay: 0.2s;">
+      <h2 class="kanit text-2xl font-semibold text-slate-800 section-title mb-6">🏆 ผลงาน</h2>
+      <div id="portfolio-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+       <!-- Portfolio Item 1 -->
+       <div class="portfolio-item bg-gradient-to-br from-white to-pink-50 rounded-2xl p-5 border border-pink-100 overflow-hidden shadow-lg">
+        <div class="flex flex-col h-full gap-3">
+         <div class="flex-shrink-0 portfolio-drop-zone relative group border-2 border-dashed border-pink-300 hover:border-pink-500 hover:bg-pink-50 transition-all rounded-xl p-2">
+          <img class="portfolio-preview w-full h-40 rounded-lg object-cover bg-gray-200" src="4.jpg">
+         </div>
+         <div class="flex-1 space-y-2">
+          <div class="portfolio-title w-full text-slate-700 font-medium text-sm">
+           รูปผลงาน
+          </div>
+          <div class="portfolio-desc w-full text-slate-600 text-xs">
+           จิตอาสาทำความสะอาด
+          </div>
+         </div>
+        </div>
+       </div><!-- Portfolio Item 2 -->
+       <div class="portfolio-item bg-gradient-to-br from-white to-pink-50 rounded-2xl p-5 border border-pink-100 overflow-hidden shadow-lg">
+        <div class="flex flex-col h-full gap-3">
+         <div class="flex-shrink-0 relative group">
+          <img class="portfolio-preview w-full h-40 rounded-xl object-cover bg-gray-200" src="5.jpg">
+         </div>
+         <div class="flex-1 space-y-2">
+          <div class="portfolio-title w-full text-slate-700 font-medium text-sm">
+           รูปผลงาน
+          </div>
+          <div class="portfolio-desc w-full text-slate-600 text-xs">
+           ประกอบปลั๊กไฟเพื่อชุมชนได้หยิบยืมในชุมชน
+          </div>
+         </div>
+        </div>
+       </div><!-- Portfolio Item 3 -->
+       <div class="portfolio-item bg-gradient-to-br from-white to-pink-50 rounded-2xl p-5 border border-pink-100 overflow-hidden shadow-lg">
+        <div class="flex flex-col h-full gap-3">
+         <div class="flex-shrink-0 relative group">
+          <img class="portfolio-preview w-full h-40 rounded-xl object-cover bg-gray-200" src="3.jpg">
+         </div>
+         <div class="flex-1 space-y-2">
+          <div class="portfolio-title w-full text-slate-700 font-medium text-sm">
+           รูปผลงาน
+          </div>
+          <div class="portfolio-desc w-full text-slate-600 text-xs">
+           ออกทำงานนอกสถานที่ และดูแลลูกค้า
+          </div>
+         </div>
+        </div>
+       </div><!-- Portfolio Item 4 -->
+       <div class="portfolio-item bg-gradient-to-br from-white to-pink-50 rounded-2xl p-5 border border-pink-100 overflow-hidden shadow-lg">
+        <div class="flex flex-col h-full gap-3">
+         <div class="flex-shrink-0 relative group">
+          <img class="portfolio-preview w-full h-40 rounded-xl object-cover bg-gray-200" src="2.jpg">
+         </div>
+         <div class="flex-1 space-y-2">
+          <div class="portfolio-title w-full text-slate-700 font-medium text-sm">
+           รูปผลงาน
+          </div>
+          <div class="portfolio-desc w-full text-slate-600 text-xs">
+           ทำงานด้านเออกสารต่างๆในสถานประกอบการณ์
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Footer -->
+     <footer class="text-center mt-8 text-slate-400 text-sm fade-in" style="animation-delay: 0.3s;">
+      <p>สร้างด้วย ❤️แค่เชื่อมั่น และลงมือทำ </p>
+     </footer>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      page_title: 'ประวัติส่วนตัว',
+      primary_color: '#ec4899',
+      secondary_color: '#f43f5e',
+      text_color: '#334155',
+      background_color: '#fce7f3',
+      accent_color: '#f472b6'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => cfg.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || 'Sarabun',
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => cfg.font_size || 16,
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['page_title', cfg.page_title || defaultConfig.page_title]
+        ])
+      });
+    }
+
+    function applyConfig() {
+      const titleEl = document.getElementById('page-title');
+      if (titleEl) {
+        titleEl.textContent = config.page_title || defaultConfig.page_title;
+      }
+    }
+
+
+
+    // Initialize
+    applyConfig();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d807476e6daa193',t:'MTc3Mjc5MDYxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
